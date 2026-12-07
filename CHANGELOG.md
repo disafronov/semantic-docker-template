@@ -1,3 +1,9 @@
+## [1.2.27](https://github.com/disafronov/semantic-docker-template/compare/v1.2.26...v1.2.27) (2026-12-07)
+
+### Performance Improvements
+
+* optimize Docker build caching ([f5e77b8](https://github.com/disafronov/semantic-docker-template/commit/f5e77b83cf8f77949f1cae2833a25e88b7646405))
+
 ## [1.2.26](https://github.com/disafronov/semantic-docker-template/compare/v1.2.25...v1.2.26) (2026-12-07)
 
 ### Code Refactoring
