@@ -1,3 +1,9 @@
+## [1.2.26](https://github.com/disafronov/semantic-docker-template/compare/v1.2.25...v1.2.26) (2026-12-07)
+
+### Code Refactoring
+
+* sync from disafronov/semantic-basic-template v4.0.5 ([bebcbb5](https://github.com/disafronov/semantic-docker-template/commit/bebcbb5ab2533ed6a6b09477599fa6d778aec9a2))
+
 ## [1.2.25](https://github.com/disafronov/semantic-docker-template/compare/v1.2.24...v1.2.25) (2026-11-23)
 
 ### Code Refactoring
