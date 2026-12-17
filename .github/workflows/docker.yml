@@ -18,7 +18,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     permissions: {}
+    outputs:
+      pr-head-short-sha: ${{ steps.pr-head.outputs.sha }}
     steps:
+      - name: Shorten PR head SHA
+        id: pr-head
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: echo "sha=${SHA:0:7}" >> "$GITHUB_OUTPUT"
       - name: Validate release tag
         if: github.event_name == 'push'
         shell: bash
@@ -50,7 +59,7 @@ jobs:
       meta-images: ghcr.io/${{ github.repository }}
       meta-tags: |
         type=ref,event=pr
-        type=ref,event=pr,suffix=-${{ github.event.pull_request.head.sha }}
+        type=ref,event=pr,suffix=-${{ needs.validate.outputs.pr-head-short-sha }}
         type=ref,event=pr,suffix=-${{ github.run_number }}.${{ github.run_attempt }}
         type=semver,pattern={{version}}
         type=semver,pattern={{major}}.{{minor}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.0.') }}
